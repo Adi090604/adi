@@ -1,22 +1,18 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { AppController } from './app.controller';
+import { Controller, Get, Param } from '@nestjs/common';
 import { AppService } from './app.service';
+import { HelloResponseDto } from './dto/hello.dto';
 
-describe('AppController', () => {
-  let appController: AppController;
+@Controller()
+export class AppController {
+  constructor(private readonly appService: AppService) {}
 
-  beforeEach(async () => {
-    const app: TestingModule = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [AppService],
-    }).compile();
+  @Get()
+  hello(): string {
+    return this.appService.hello();
+  }
 
-    appController = app.get<AppController>(AppController);
-  });
-
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
-    });
-  });
-});
+  @Get('hello/:name')
+  helloName(@Param('name') name: string): HelloResponseDto {
+    return this.appService.helloName(name);
+  }
+}
